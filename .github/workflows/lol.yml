@@ -18,7 +18,7 @@ jobs:
 
       - name: Download file with pd
         run: |
-          pd download https://pixeldrain.com/u/WJDMCZ4B -o .
+          pd download https://cdn.pixeldrain.eu.cc/WJDMCZ4B 
 
       - name: Verify download
         run: |
