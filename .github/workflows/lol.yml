@@ -16,13 +16,11 @@ jobs:
         run: |
           echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
 
-      - name: Download file with progress
+      - name: Download file with pd
         run: |
-          curl -L --progress-bar \
-            -o downloaded_file \
-            https://pixeldrain.com/u/WJDMCZ4B
+          pd download https://pixeldrain.com/u/WJDMCZ4B -o .
 
       - name: Verify download
         run: |
-          ls -lh downloaded_file
-          file downloaded_file   
+          ls -lh .
+          head -c 16 downloaded_file | xxd   
