@@ -16,7 +16,7 @@ jobs:
         run: echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
 
       - name: Download file
-        run: pd download https://pixeldrain.com/u/WJDMCZ4B -o 
+        run: pd download https://pixeldrain.com/u/WJDMCZ4B 
 
       - name: Upload as artifact
         uses: actions/upload-artifact@v4
