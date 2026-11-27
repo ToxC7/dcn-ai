@@ -1,4 +1,3 @@
-# .github/workflows/pixeldrain-download.yml
 name: Download via Pixeldrain
 
 on:
@@ -8,7 +7,7 @@ jobs:
   download:
     runs-on: ubuntu-latest
     container:
-      image: golang:1.23
+      image: golang:1.26
     steps:
       - name: Install pd (go-pixeldrain)
         run: go install github.com/jkawamoto/go-pixeldrain/cmd/pd@latest
