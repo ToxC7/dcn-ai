@@ -1,0 +1,29 @@
+# .github/workflows/pixeldrain-download.yml
+name: Download via Pixeldrain
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    container:
+      image: golang:1.23
+    steps:
+      - name: Install pd (go-pixeldrain)
+        run: go install github.com/jkawamoto/go-pixeldrain/cmd/pd@latest
+
+      - name: Add GOPATH/bin to PATH
+        run: |
+          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+
+      - name: Download file with progress
+        run: |
+          curl -L --progress-bar \
+            -o downloaded_file \
+            https://pixeldrain.com/u/WJDMCZ4B
+
+      - name: Verify download
+        run: |
+          ls -lh downloaded_file
+          file downloaded_file   
