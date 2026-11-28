@@ -18,9 +18,36 @@ jobs:
       - name: Download file
         run: pd download https://pixeldrain.com/u/WJDMCZ4B 
 
-      - name: Upload as artifact
+      - name: Split file into 1GB chunks
+        run: |
+          FILE=$(ls *.7z)
+          split -b 1G "$FILE" "chunk_"
+          ls -lh chunk_*
+
+      - name: Upload part 1
         uses: actions/upload-artifact@v4
         with:
-          name: downloaded-file
-          path: downloaded_file
+          name: part-1
+          path: chunk_aa
+          retention-days: 90
+
+      - name: Upload part 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-2
+          path: chunk_ab
+          retention-days: 90
+
+      - name: Upload part 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-3
+          path: chunk_ac
+          retention-days: 90
+
+      - name: Upload part 4
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-4
+          path: chunk_ad
           retention-days: 90   
